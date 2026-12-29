@@ -151,7 +151,7 @@
       transform: translateY(0);
     }
 
-    .auto-status {
+    .download-hint {
       margin-top: 12px;
       font-size: 0.85rem;
       color: var(--gold-light);
@@ -269,7 +269,7 @@
         <span>تحميل التطبيق الآن (APK)</span>
       </a>
 
-      <div id="autoStatus" class="auto-status">جاري تجهيز التنزيل الفوري...</div>
+      <div id="downloadHint" class="download-hint">اضغط الزر أعلاه لبدء تحميل التطبيق.</div>
 
       <div class="specs">
         <div class="spec">
@@ -304,19 +304,11 @@
   </div>
 
   <script>
-    window.addEventListener("load", () => {
-      const status = document.getElementById("autoStatus");
-      const fileUrl = "https://github.com/mea664597-cmyk/fatoor-grandfather/releases/download/v3/fatoor-v3.apk";
+    const btn = document.getElementById("downloadBtn");
+    const hint = document.getElementById("downloadHint");
 
-      setTimeout(() => {
-        const link = document.createElement("a");
-        link.href = fileUrl;
-        link.setAttribute("download", "fatoor-v3.apk");
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        status.textContent = "بدأ التنزيل تلقائياً — إذا لم يبدأ، اضغط الزر أعلاه.";
-      }, 900);
+    btn.addEventListener("click", () => {
+      hint.textContent = "جاري بدء التنزيل...";
     });
   </script>
 </body>
