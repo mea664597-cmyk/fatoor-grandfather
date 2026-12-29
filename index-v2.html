@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>فطور بيت جدّي | تحميل التطبيق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #071918;
+      --bg-deep: #0b2625;
+      --surface: rgba(14, 42, 40, 0.72);
+      --border: rgba(244, 196, 80, 0.22);
+      --gold: #f4c450;
+      --gold-light: #ffe399;
+      --emerald: #22a07a;
+      --text: #f5f2ea;
+      --muted: #a6b9b6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(244, 196, 80, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(34, 160, 122, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(15, 61, 62, 0.55), transparent 50%),
+        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-deep) 55%, #04100f 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      overflow-x: hidden;
+    }
+
+    /* زخرفة نجوم هادئة بالخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 240, 190, 0.55) 1px, transparent 1px),
+        radial-gradient(rgba(255, 240, 190, 0.25) 1px, transparent 1px);
+      background-size: 90px 90px, 140px 140px;
+      background-position: 0 0, 45px 45px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 36px 28px 28px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 232, 168, 0.16);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 196, 80, 0.12);
+      border: 1px solid rgba(244, 196, 80, 0.35);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .logo-ring {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), rgba(244, 196, 80, 0.15), var(--emerald));
+      box-shadow: 0 14px 36px rgba(244, 196, 80, 0.22);
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #124846, #092120);
+      display: grid;
+      place-items: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #fff8e7, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      max-width: 420px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-download {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 17px 22px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #0b1f1e;
+      background: linear-gradient(135deg, #ffe399 0%, #f4c450 55%, #d9a026 100%);
+      box-shadow: 0 14px 30px rgba(244, 196, 80, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(244, 196, 80, 0.42);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    .auto-status {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      min-height: 22px;
+    }
+
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    .spec {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 8px;
+    }
+
+    .spec strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .spec span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .features {
+      text-align: right;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+
+    .features h2 {
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .features ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #dbe6e4;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    @media (max-width: 460px) {
+      .card { padding: 28px 18px 22px; }
+      h1 { font-size: 1.65rem; }
+      .specs { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <main class="card">
+      <div class="badge">🌙 الإصدار الرسمي • رمضان</div>
+
+      <div class="logo-ring" aria-hidden="true">
+        <div class="logo-inner">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <path d="M38.5 10.5C27.2 12.2 19 22 19 33.7C19 46.5 29.4 57 42.3 57C46.7 57 50.8 55.8 54.3 53.7C49.5 55.4 44.3 55.2 39.6 53.1C28.8 48.2 24 35.5 28.9 24.7C31.2 19.6 35.1 15.5 39.9 13C39.5 12.1 39 11.3 38.5 10.5Z" fill="#F4C450"/>
+            <path d="M47 16L48.7 21.1L54 21.2L49.8 24.4L51.3 29.5L47 26.5L42.7 29.5L44.2 24.4L40 21.2L45.3 21.1L47 16Z" fill="#FFF8E7"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1>فطور بيت جدّي</h1>
+      <p class="subtitle">
+        التطبيق العائلي لتنظيم حجوزات أيام رمضان، التاريخ، البيت الحاجز والطبق الرئيسي بكل سهولة ووضوح.
+      </p>
+
+      <a id="downloadBtn" class="btn-download" href="./fatoor-v3.apk" download="fatoor-v3.apk">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>تحميل التطبيق الآن (APK)</span>
+      </a>
+
+      <div id="autoStatus" class="auto-status">جاري تجهيز التنزيل الفوري...</div>
+
+      <div class="specs">
+        <div class="spec">
+          <strong>v3</strong>
+          <span>الإصدار</span>
+        </div>
+        <div class="spec">
+          <strong>Android</strong>
+          <span>نظام التشغيل</span>
+        </div>
+        <div class="spec">
+          <strong>فوري</strong>
+          <span>تنزيل مباشر</span>
+        </div>
+      </div>
+
+      <section class="features">
+        <h2>أبرز المميزات</h2>
+        <ul>
+          <li><span class="dot"></span>جدول 30 يوم رمضان مع التاريخ الميلادي وأيام الأسبوع.</li>
+          <li><span class="dot"></span>حجز اليوم وتحديد البيت الحاجز والطبق الرئيسي فقط.</li>
+          <li><span class="dot"></span>تنبيه ذكي عند تكرار نفس الطبق الرئيسي في أيام متقاربة.</li>
+          <li><span class="dot"></span>مشاركة سريعة وجاهزة لقروب العائلة على WhatsApp.</li>
+        </ul>
+      </section>
+
+      <footer>
+        تمت برمجة التطبيق بواسطة <strong>المبرمج عاصم</strong><br />
+        جميع الحقوق محفوظة © 2026
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      const status = document.getElementById("autoStatus");
+      const fileUrl = "./fatoor-v3.apk";
+
+      setTimeout(() => {
+        const link = document.createElement("a");
+        link.href = fileUrl;
+        link.setAttribute("download", "fatoor-v3.apk");
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        status.textContent = "بدأ التنزيل تلقائياً — إذا لم يبدأ، اضغط الزر أعلاه.";
+      }, 900);
+    });
+  </script>
+</body>
+</html>
